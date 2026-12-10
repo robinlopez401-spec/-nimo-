@@ -26,9 +26,10 @@ create policy "Users can create their own AI consent records"
   to authenticated
   with check (auth.uid() = user_id);
 
--- Consent is append-only: revocation is a new row with granted=false.
-revoke update, delete on public.ai_consents from authenticated;
-grant select, insert on public.ai_consents to authenticated;
+-- Explicitly prevent anonymous/public access; consent is append-only.
+revoke all on table public.ai_consents from anon, public;
+revoke update, delete on table public.ai_consents from authenticated;
+grant select, insert on table public.ai_consents to authenticated;
 
 comment on table public.ai_consents is
   'Append-only record of explicit user consent. A latest granted=false row revokes a purpose.';

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111d31">
+<title>Ánimo — Demo de experiencia</title>
+<style>
+:root{--ink:#17243a;--muted:#718096;--bg:#f4f6f8;--card:#fff;--line:#e6eaf0;--navy:#192a43;--lav:#eeeaff;--violet:#786cc4;--mint:#dff2e9;--gold:#f6edcf;--shadow:0 12px 32px #1c2b4210}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:780px;margin:auto;min-height:100dvh;padding-bottom:92px}
+header{padding:25px 20px 22px;background:radial-gradient(circle at 85% 10%,#6675a0 0,transparent 34%),linear-gradient(145deg,#111d31,#2c405d);color:white;border-radius:0 0 30px 30px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:22px}.brand b{font-size:20px;letter-spacing:-.5px}.tag{font-size:11px;color:#d5dced;background:#ffffff16;padding:6px 10px;border-radius:30px}
+header h1{font-size:29px;line-height:1.13;letter-spacing:-.8px;margin:25px 0 8px;max-width:480px}header p{color:#d5dced;margin:0;max-width:510px;font-size:14px}
+main{padding:18px 16px;display:grid;gap:14px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:800;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}.card h2{font-size:17px;letter-spacing:-.2px;margin:0 0 5px}.sub{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:16px 0 13px}.mood{border:1px solid var(--line);border-radius:15px;background:#fff;padding:10px 2px 8px;font-size:22px;cursor:pointer}.mood span{display:block;font-size:10px;color:var(--muted);margin-top:3px}.mood[aria-pressed=true]{border-color:var(--violet);background:var(--lav);box-shadow:0 0 0 2px #786cc41a}
+button{font:inherit;cursor:pointer}.primary{border:0;border-radius:14px;background:var(--navy);color:#fff;padding:12px 16px;font-weight:750;width:100%}.ghost{border:1px solid var(--line);background:white;color:var(--ink);border-radius:13px;padding:10px 13px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border-radius:18px;padding:15px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}.tile strong{font-size:14px}.tile small{font-size:12px;color:#5f6d80}.tile .emoji{font-size:22px}.lav{background:var(--lav)}.mint{background:var(--mint)}.gold{background:var(--gold)}.blue{background:#e3edf8}
+.world{display:flex;gap:12px;align-items:center}.orb{width:82px;height:82px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4e8ff,#a8a1df 42%,#617b9d 75%);box-shadow:0 0 0 9px #f2f0fc,0 0 0 10px #e9e6f6}.world h2{margin:0 0 4px}.world p{margin:0;color:var(--muted);font-size:12px}
+.progress{height:8px;border-radius:20px;background:#edf0f4;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;width:36%;background:linear-gradient(90deg,#8275ce,#6b9c9b);border-radius:20px}
+.prompt{background:#f7f5ff;border:1px solid #ebe7fb;border-radius:18px;padding:16px}.prompt p{font-size:16px;font-weight:700;line-height:1.35;margin:0 0 12px}.prompt button{background:transparent;border:0;color:#6659b0;font-weight:800;padding:0}
+.feed{display:grid;gap:9px}.feeditem{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.feeditem:first-child{border-top:0;padding-top:3px}.bubble{width:38px;height:38px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--lav);font-size:18px}.feeditem b{font-size:13px}.feeditem p{font-size:12px;color:var(--muted);margin:2px 0 0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(780px,100%);padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
+nav button{border:0;background:transparent;color:#8390a2;font-size:10px;font-weight:750;padding:5px 2px}nav button span{display:block;font-size:19px;margin-bottom:1px}nav button.active{color:var(--violet)}
+.panel{display:none}.panel.active{display:grid;gap:14px;animation:rise .2s ease}@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.chatbox{min-height:190px;display:flex;flex-direction:column;gap:10px}.msg{max-width:87%;padding:12px 14px;border-radius:17px;font-size:13px;white-space:pre-wrap}.msg.ai{background:#f2f0fc;align-self:flex-start}.msg.me{background:var(--navy);color:white;align-self:flex-end}
+.composer{display:flex;gap:8px}.composer input{min-width:0;flex:1;border:1px solid var(--line);border-radius:13px;padding:12px;font:inherit}.composer button{border:0;border-radius:13px;background:var(--navy);color:white;padding:0 15px;font-weight:800}
+.notice{font-size:11px;color:#7a8494;text-align:center;padding:2px 12px 14px}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#192a43;color:white;padding:10px 15px;border-radius:20px;font-size:12px;display:none;z-index:9}
+@media(min-width:620px){main{padding:22px 24px}.mood-grid{gap:12px}.mood{padding:13px 5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="top"><div class="brand"><div class="logo">✦</div><div><b>Ánimo</b><div style="font-size:11px;color:#d5dced">Tu mundo interior</div></div></div><div class="tag">DEMO · V0.1</div></div><h1>Un universo que cambia contigo.</h1><p>Explora lo que sientes, descubre tus propios patrones y construye una relación más curiosa contigo.</p></header>
+<main>
+<section class="panel active" id="home">
+ <div class="card"><p class="eyebrow">Punto de partida · Hoy</p><h2>¿Cómo está tu mundo hoy?</h2><p class="sub">No hay respuestas buenas o malas. Solo queremos tomarle una foto a este momento.</p>
+ <div class="mood-grid" role="group" aria-label="Estado de ánimo">
+  <button class="mood" data-mood="En calma" aria-pressed="false">🌿<span>En calma</span></button><button class="mood" data-mood="Bien" aria-pressed="false">☀️<span>Bien</span></button><button class="mood" data-mood="Mezclado" aria-pressed="false">🌤️<span>Mezclado</span></button><button class="mood" data-mood="Pesado" aria-pressed="false">🌧️<span>Pesado</span></button><button class="mood" data-mood="Agotado" aria-pressed="false">🌙<span>Agotado</span></button>
+ </div><button class="primary" id="checkin">Guardar mi momento</button></div>
+ <div class="card"><div class="world"><div class="orb"></div><div><p class="eyebrow">Tu universo</p><h2>En construcción ✨</h2><p>Cada check-in añade una pequeña estrella a tu mapa.</p></div></div><div class="progress"><i></i></div><p class="sub" style="margin-top:7px">Primeros pasos · 1 de 3 momentos explorados</p></div>
+ <div class="grid2"><div class="tile lav"><span class="emoji">🧭</span><strong>Explora tus señales</strong><small>Curiosidades sobre lo que te mueve.</small></div><div class="tile mint"><span class="emoji">🪴</span><strong>Cultiva hábitos</strong><small>Pequeños gestos, sin presión.</small></div><div class="tile gold"><span class="emoji">💌</span><strong>Cartas para ti</strong><small>Preguntas que abren perspectivas.</small></div><div class="tile blue"><span class="emoji">🌌</span><strong>Tu constelación</strong><small>Conecta momentos y patrones.</small></div></div>
+ <div class="prompt"><p>Si tu día tuviera un clima, ¿cuál sería y por qué?</p><button id="answerPrompt">Explorar esta pregunta →</button></div>
+</section>
+<section class="panel" id="discover">
+ <div class="card"><p class="eyebrow">Descubrir</p><h2>Pequeñas expediciones hacia ti.</h2><p class="sub">No son pruebas ni diagnósticos. Son experiencias breves para despertar curiosidad.</p></div>
+ <div class="tile lav"><span class="emoji">🪞</span><strong>El espejo de hoy</strong><small>¿Qué parte de ti necesita un poco más de atención?</small><button class="ghost" data-question="¿Qué parte de mí necesita hoy un poco más de atención?">Comenzar</button></div>
+ <div class="tile mint"><span class="emoji">🧩</span><strong>Encuentra una conexión</strong><small>¿Qué tienen en común tus días más livianos?</small><button class="ghost" data-question="Quiero explorar qué tienen en común mis días más livianos.">Explorar</button></div>
+ <div class="tile gold"><span class="emoji">🎈</span><strong>Una pausa inesperada</strong><small>Un minuto para salir del piloto automático.</small><button class="ghost" data-question="Guíame en una pausa breve para volver al presente.">Probar</button></div>
+</section>
+<section class="panel" id="ally">
+ <div class="card"><p class="eyebrow">Tu compañero</p><h2>Habla con Aliado</h2><p class="sub">Puedes venir a desahogarte, entender algo o buscar un siguiente paso. Tú marcas el ritmo.</p></div>
+ <div class="card"><div class="chatbox" id="chat"><div class="msg ai">Hola. Soy Aliado ✦. ¿Qué te gustaría explorar hoy?</div></div><form class="composer" id="chatForm"><input id="chatInput" maxlength="500" placeholder="Escribe algo..." autocomplete="off"><button>Enviar</button></form><p class="sub" style="margin-top:10px">En esta demo, Aliado responde con mensajes simulados. No compartas información sensible.</p></div>
+</section>
+<section class="panel" id="map">
+ <div class="card"><p class="eyebrow">Tu mapa</p><h2>Las piezas de tu mundo.</h2><p class="sub">Con el tiempo podrás ver conexiones entre energía, emociones, descanso, relaciones y momentos importantes.</p></div>
+ <div class="card"><div class="feed"><div class="feeditem"><div class="bubble">🌱</div><div><b>Lo que te hace bien</b><p>Personas, lugares y actividades que te recargan.</p></div></div><div class="feeditem"><div class="bubble">🌊</div><div><b>Lo que te mueve</b><p>Situaciones que suelen cambiar tu estado.</p></div></div><div class="feeditem"><div class="bubble">🌙</div><div><b>Tu energía</b><p>Cómo cambia tu energía a lo largo de la semana.</p></div></div><div class="feeditem"><div class="bubble">✨</div><div><b>Hallazgos</b><p>Pequeñas conexiones que tú decides explorar.</p></div></div></div></div>
+</section>
+</main>
+<div class="notice">Prototipo de experiencia. Datos de prueba solo en esta vista; no se envían a un servidor ni representan recomendaciones clínicas.</div>
+</div>
+<nav aria-label="Navegación principal"><button class="active" data-tab="home"><span>⌂</span>Mi mundo</button><button data-tab="discover"><span>✧</span>Descubrir</button><button data-tab="ally"><span>♡</span>Aliado</button><button data-tab="map"><span>⌘</span>Mi mapa</button></nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')],panels=[...document.querySelectorAll('.panel')];
+function go(tab){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));panels.forEach(p=>p.classList.toggle('active',p.id===tab));window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+let selectedMood='';
+document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>{selectedMood=b.dataset.mood;document.querySelectorAll('.mood').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2300);}
+document.getElementById('checkin').addEventListener('click',()=>{if(!selectedMood){toast('Elige cómo está tu mundo primero.');return;}toast('Momento registrado en esta demo: '+selectedMood);});
+document.getElementById('answerPrompt').addEventListener('click',()=>{go('ally');document.getElementById('chatInput').value='Si mi día tuviera un clima, sería...';document.getElementById('chatInput').focus();});
+document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{go('ally');document.getElementById('chatInput').value=b.dataset.question;document.getElementById('chatInput').focus();}));
+const chat=document.getElementById('chat'),input=document.getElementById('chatInput');
+function bubble(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.append(el);el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=input.value.trim();if(!v)return;bubble(v,'me');input.value='';setTimeout(()=>bubble('Gracias por compartirlo. Podemos ir a tu ritmo. ¿Quieres contarme un poco más o prefieres que exploremos una idea juntos?','ai'),450);});
+</script>
+</body></html>

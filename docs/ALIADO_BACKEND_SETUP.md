@@ -9,7 +9,7 @@
 - Uses `store: false` on the OpenAI Responses request.
 - Limits user message size to 4,000 characters, context to 8 prior messages and output to 450 tokens.
 
-This is a staging foundation, not a production-ready clinical or crisis-support system. The function currently uses permissive CORS for ease of preview; restrict it to the actual app origins before production. Add per-user rate limiting and abuse monitoring before public launch.
+This is a staging foundation, not a production-ready clinical or crisis-support system. The function currently uses CORS is restricted to the GitHub Pages origin `https://robinlopez401-spec.github.io`. If the app moves to a custom domain, update the allowlist before switching traffic. Add per-user rate limiting and abuse monitoring before public launch.
 
 ## 1. Create Supabase project
 

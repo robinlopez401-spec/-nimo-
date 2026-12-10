@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17243a">
+<title>Aliado — Ánimo</title>
+<style>
+:root{color-scheme:light;--ink:#1d2940;--muted:#6c7890;--line:#e7eaf0;--bg:#f4f6fa;--card:#fff;--navy:#203650;--lav:#eeeafd;--accent:#7568bd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:760px;min-height:100dvh;margin:auto;background:var(--bg);display:flex;flex-direction:column}
+header{padding:24px 20px 18px;background:linear-gradient(145deg,#17243a,#344c69);color:#fff;border-radius:0 0 26px 26px}
+.brand{display:flex;align-items:center;gap:12px}.orb{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#dcd5ff,#9a8bdd);box-shadow:0 5px 20px #a79ae955;display:grid;place-items:center;color:#27324d;font-size:23px}
+h1{font-size:22px;margin:0}header p{margin:2px 0 0;color:#d7dfeb;font-size:13px}
+.intro{margin:20px 0 0;font-size:14px;color:#f1f3f8;max-width:590px}
+main{padding:18px 16px 24px;flex:1;display:flex;flex-direction:column;gap:14px}
+.notice{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mode{border:1px solid var(--line);background:#fff;border-radius:13px;padding:11px 9px;text-align:left;color:var(--ink);font-weight:650;font-size:13px;cursor:pointer}
+.mode small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.mode[aria-pressed=true]{border-color:#9a8cda;background:#f0edff;box-shadow:0 0 0 2px #9a8cda22}
+.chat{flex:1;min-height:310px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:13px 15px;border-radius:18px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.user{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:5px}
+.msg .who{font-size:11px;font-weight:750;margin-bottom:4px;color:var(--accent)}
+.msg.user .who{color:#d8d1ff}
+.composer{background:#fff;border:1px solid var(--line);border-radius:18px;padding:9px;display:flex;gap:8px;align-items:flex-end;box-shadow:0 8px 24px #24334a0a}
+textarea{resize:vertical;min-height:44px;max-height:130px;flex:1;border:0;outline:0;font:inherit;font-size:14px;padding:10px;color:var(--ink);background:transparent}
+button.send{border:0;border-radius:13px;background:var(--navy);color:#fff;padding:12px 15px;font-weight:700;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #a99de5;outline-offset:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.action{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:20px;padding:7px 11px;font-size:12px;cursor:pointer}
+footer{font-size:11px;color:var(--muted);text-align:center;padding:0 18px 20px}
+@media(min-width:600px){main{padding:22px 26px}.modes{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="orb" aria-hidden="true">✦</div><div><h1>Aliado</h1><p>Tu espacio para hablar · Ánimo</p></div></div>
+  <p class="intro">No tienes que ordenar todo lo que sientes antes de hablar. Podemos ir paso a paso, a tu ritmo.</p>
+</header>
+<main>
+  <div class="notice">Prototipo de experiencia: esta conversación es simulada y no se envía a ningún servicio de IA ni se guarda en un servidor.</div>
+  <section class="modes" aria-label="Elige cómo quieres que te acompañe">
+    <button class="mode" data-mode="listen" aria-pressed="true">♡ Escúchame<small>Solo quiero hablar</small></button>
+    <button class="mode" data-mode="reflect" aria-pressed="false">✧ Entenderme<small>Exploremos lo que pasa</small></button>
+    <button class="mode" data-mode="help" aria-pressed="false">☼ Ayúdame ahora<small>Un paso práctico</small></button>
+    <button class="mode" data-mode="progress" aria-pressed="false">⌁ Mi progreso<small>Revisar mis patrones</small></button>
+  </section>
+  <section class="chat" id="chat" aria-live="polite">
+    <div class="msg ai"><div class="who">ALIADO</div>Hola. Me alegra que estés aquí. ¿Qué está ocupando más espacio en tu mente hoy?</div>
+  </section>
+  <div class="actions">
+    <button class="action" id="clear">Borrar esta conversación</button>
+    <button class="action" id="memory">Cómo funciona la memoria</button>
+  </div>
+  <form class="composer" id="form">
+    <textarea id="input" rows="1" placeholder="Escribe lo que quieras compartir..." aria-label="Mensaje para Aliado"></textarea>
+    <button class="send" type="submit">Enviar</button>
+  </form>
+</main>
+<footer>Aliado es una inteligencia artificial de acompañamiento y bienestar; no sustituye atención profesional ni servicios de emergencia.</footer>
+</div>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input');
+let mode='listen';
+const replies={
+listen:'Gracias por contármelo. No voy a apresurarme a darte soluciones. ¿Quieres contarme un poco más sobre cómo lo estás viviendo?',
+reflect:'Podemos explorarlo con calma. ¿Qué estaba pasando justo antes de que notaras esa sensación? No necesitamos encontrar una explicación de inmediato.',
+help:'Podemos probar un paso pequeño. Si te parece, apoya los pies en el suelo y observa tres cosas que ves a tu alrededor. No tienes que forzar la respiración. ¿Te gustaría intentarlo?',
+progress:'Para revisar tu progreso real necesitaríamos que autorices compartir tus registros de Ánimo. En este prototipo no tengo acceso a tus datos ni a tu historial.'
+};
+function add(text,kind){const el=document.createElement('div');el.className='msg '+kind;const who=document.createElement('div');who.className='who';who.textContent=kind==='ai'?'ALIADO':'TÚ';el.append(who,document.createTextNode(text));chat.append(el);el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;add(value,'user');input.value='';setTimeout(()=>add(replies[mode],'ai'),350);});
+document.getElementById('clear').addEventListener('click',()=>{chat.replaceChildren();add('Conversación borrada de esta vista. ¿Cómo te gustaría empezar de nuevo?','ai');});
+document.getElementById('memory').addEventListener('click',()=>add('Aliado podrá proponerte guardar un recuerdo útil, pero solo lo conservará si aceptas. Podrás revisar, editar o borrar tus recuerdos desde tus ajustes. En este prototipo no se guarda ninguna memoria.','ai'));
+</script>
+</body>
+</html>
